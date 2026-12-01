@@ -11,6 +11,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 test.describe('Register feature', () => {
   //test.describe.configure({ mode: 'parallel' });
   test.beforeEach(async ({ homePage, env }) => {
+    //await test.step('Pre-condition: Mở trang chủ và đi tới màn hình Register', async () => {
     await logStep('Pre-condition: Mở trang chủ và đi tới màn hình Register', async () => {
     await homePage.navigateTo(env.baseURL);
     await homePage.click_Menu_Account_Link();
@@ -19,7 +20,7 @@ test.describe('Register feature', () => {
   });
 
   test('CASE 1 – TẤT CẢ FIELD ĐỂ TRỐNG', async ({ registerPage, homePage }) => {
-    await test.step('1.  Bấm nút Register khi để trống tất cả các trường', async () => {
+    await test.step('1. Bấm nút Register khi để trống tất cả các trường', async () => {
       await registerPage.clickRegisterButton();
     });
     await test.step('2. Xác minh thông báo lỗi bắt buộc nhập ở cả 5 trường', async () => {

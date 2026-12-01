@@ -2,6 +2,7 @@ import { BasePage } from '../base/BasePage';
 import { LoginPageUI } from '../pageUI/LoginPageUI';
 
 export class LoginPage extends BasePage {
+  
   async enterEmail(email: string) {
     await this.step(`Nhập email: ${email}`, async () => {
       await this.fillInput(LoginPageUI.emailField, email);

@@ -1,93 +1,57 @@
-import { test, expect } from '../../base/BaseTest';
+import { test } from '../../base/BaseTest';
+import cartData from '../../data/cart_coupon.json';
+
+// DÒNG BÙA CHÚ: Ép Playwright KHÔNG dùng "login session" cho riêng file này.
+// Trình duyệt sẽ mở lên ở trạng thái trắng bóc (như ẩn danh).
+test.use({ storageState: { cookies: [], origins: [] } });
 
 // Ép các test trong file này chạy tuần tự từng cái một (dùng chung 1 tài khoản session login)
 test.describe.configure({ mode: 'serial' });
 
 test.describe('Cart & Coupon Code Feature', () => {
-    
+
     // Dọn sạch giỏ hàng SAU MỖI BÀI TEST (dù pass hay fail)
-    test.afterEach(async ({ page }) => {
-        // Nếu URL chưa phải giỏ hàng thì vào giỏ hàng
-        if (!page.url().includes('/checkout/cart/')) {
-            await page.goto('/checkout/cart/');
-        }
-        // Nếu thấy nút Empty Cart thì click dọn sạch
-        const emptyCartBtn = page.getByRole('button', { name: 'Empty Cart' });
-        if (await emptyCartBtn.isVisible()) {
-            await emptyCartBtn.click();
-            await page.waitForLoadState('domcontentloaded');
-        }
+    test.afterEach(async ({ cartPage }) => {
+        await cartPage.clearCart();
     });
-    
+
     // Trước mỗi bài test, luôn xuất phát từ trang Mobile
     test.beforeEach(async ({ mobilePage }) => {
         await mobilePage.goToMobilePage();
     });
 
     test('TC_05: Verify Discount Coupon works correctly', async ({ mobilePage, cartPage }) => {
-        // Step 2: Click on 'Mobile' menu and add Sony Xperia to cart
-        await mobilePage.clickAddToCartSonyXperia();
+    await mobilePage.clickAddToCartSonyXperia();
+    await cartPage.verifySuccessMessage(cartData.messages.add_to_cart_success);
 
-        // Kiểm tra text thông báo thêm vào giỏ hàng thành công
-        const successMsg = await cartPage.getSuccessMessage();
-        expect(successMsg).toContain('Sony Xperia was added to your shopping cart.');
+    await cartPage.enterQuantity(cartData.valid_coupon.quantity);
+    await cartPage.enterCouponCode(cartData.valid_coupon.code);
+    await cartPage.clickApplyCoupon();
 
-        // Điền số lượng 1 và update lại
-        await cartPage.enterQuantity('1');
-        //await cartPage.clickUpdate();
-
-        // Step 3: Enter Coupon code
-        await cartPage.enterCouponCode('GURU50');
-        await cartPage.clickApplyCoupon();
-
-        // Step 4: Verify the discount generated
-        const discountAmount = await cartPage.getDiscountAmountMessage();
-        const grandTotal = await cartPage.getGrandTotal();
-        console.log(`discountAmount: ${discountAmount}`);
-        console.log(`grandTotal: ${grandTotal}`);
-
-        // Khớp chính xác data mong đợi từ file Excel của anh
-        expect(discountAmount).toBe('-$5.00');
-        expect(grandTotal).toBe('$100.00');
-    });
+    await cartPage.verifyDiscountAndGrandTotal(
+        cartData.valid_coupon.discount_amount,
+        cartData.valid_coupon.grand_total
+    );
+});
 
     test('TC_06: Verify Error Message for Invalid Coupon Code', async ({ mobilePage, cartPage }) => {
-        // Step 2: Click on 'Mobile' menu and add Sony Xperia to cart
         await mobilePage.clickAddToCartSonyXperia();
 
-        // Step 3: Enter invalid Coupon code
-        await cartPage.enterCouponCode('INVALID');
+        await cartPage.enterCouponCode(cartData.invalid_coupon.code);
         await cartPage.clickApplyCoupon();
 
-        // Step 4: Verify the error message
-        const errorMsg = await cartPage.getErrorMessage();
-        expect(errorMsg).toContain('Coupon code "INVALID" is not valid.');
+        await cartPage.verifyErrorMessage(cartData.invalid_coupon.error_message);
     });
 
     test('TC_07: Verify Error Message for Invalid Quantity', async ({ mobilePage, cartPage }) => {
-        // Step 2: Click on 'Mobile' menu and add Sony Xperia to cart
         await mobilePage.clickAddToCartSonyXperia();
-        
-        // Step 3: Enter invalid quantity (e.g., 501) and click Update
-        await cartPage.enterQuantity('501');
-        //await cartPage.clickUpdate();
-        
-        // Step 4: Verify the error message
-        const errorQtyMsg = await cartPage.getQuantityErrorMessage();
-        expect(errorQtyMsg).toContain('The maximum quantity allowed for purchase is 500.');
 
-        const errorMsg = await cartPage.getErrorMessage();
-        expect(errorMsg).toContain('Some of the products cannot be ordered in requested quantity.');
+        await cartPage.enterQuantity(cartData.invalid_quantity.qty);
 
-        // -----------------------------------------------------
-        // PHẦN TEST NGHIỆP VỤ EMPTY CART CỦA RIÊNG TC_07
-        // (Vẫn giữ nguyên ở đây để test chức năng Empty Cart)
-        // -----------------------------------------------------
-        // Step 5: Click on "Empty Cart" button
+        await cartPage.verifyQuantityErrorMessage(cartData.invalid_quantity.qty_error_message);
+        await cartPage.verifyErrorMessage(cartData.invalid_quantity.general_error_message);
+
         await cartPage.clickEmptyCart();
-        
-        // Step 6: Verify the cart is empty
-        const emptyCartMsg = await cartPage.getEmptyCartMessage();
-        expect(emptyCartMsg).toContain('You have no items in your shopping cart.');
+        await cartPage.verifyEmptyCartMessage(cartData.messages.empty_cart);
     });
 });

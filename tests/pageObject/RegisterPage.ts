@@ -52,7 +52,7 @@ export class RegisterPage extends BasePage {
 
   async checkonSubscribedCheckbox() {
       await this.step(`Tick vào Subscribe checkbox`, async () => {
-    await this.page.check(RegisterPageUI.subscribedCheckbox);
+    await this.check(RegisterPageUI.subscribedCheckbox);
     await this.wait();
       });
   }

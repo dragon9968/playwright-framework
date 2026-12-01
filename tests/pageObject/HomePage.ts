@@ -9,18 +9,24 @@ export class HomePage extends BasePage {
   private logoutLink = 'a[title="Log Out"]';
 
   async click_Menu_Account_Link() {
-    await this.waitForElementVisible(this.menuAccountLink);
-    await this.clickElement(this.menuAccountLink, { force: true });
+    await this.step('Bấm vào Menu Account', async () => {
+      await this.waitForElementVisible(this.menuAccountLink);
+      await this.clickElement(this.menuAccountLink, { force: true });
+    });
   }
 
   async click_Register_Link() {
-    await this.waitForElementVisible(this.registerLink);
-    await this.clickElement(this.registerLink, { force: true });
+    await this.step('Bấm vào link Register', async () => {
+      await this.waitForElementVisible(this.registerLink);
+      await this.clickElement(this.registerLink, { force: true });
+    });
   }
 
   async click_Login_Link() {
-    await this.waitForElementVisible(this.loginLink);
-    await this.clickElement(this.loginLink, { force: true });
+    await this.step('Bấm vào link Log In', async () => {
+      await this.waitForElementVisible(this.loginLink);
+      await this.clickElement(this.loginLink, { force: true });
+    });
   }
 
   async click_Logout_Link() {
