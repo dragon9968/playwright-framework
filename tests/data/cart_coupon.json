@@ -1,0 +1,21 @@
+{
+  "valid_coupon": {
+    "code": "GURU50",
+    "quantity": "1",
+    "discount_amount": "-$5.00",
+    "grand_total": "$100.00"
+  },
+  "invalid_coupon": {
+    "code": "INVALID",
+    "error_message": "Coupon code \"INVALID\" is not valid."
+  },
+  "invalid_quantity": {
+    "qty": "501",
+    "qty_error_message": "The maximum quantity allowed for purchase is 500.",
+    "general_error_message": "Some of the products cannot be ordered in requested quantity."
+  },
+  "messages": {
+    "add_to_cart_success": "Sony Xperia was added to your shopping cart.",
+    "empty_cart": "You have no items in your shopping cart."
+  }
+}
