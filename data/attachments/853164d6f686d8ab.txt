@@ -1,0 +1,5 @@
+▶ [STEP]: Đi tới trang: mobile.html
+▶ [STEP]: Nhập mã giảm giá: "INVALID"
+▶ [STEP]: Bấm nút Apply Coupon
+▶ [STEP]: Xác minh thông báo lỗi chung chứa: "Coupon code "INVALID" is not valid."
+▶ [STEP]: Dọn sạch giỏ hàng (Empty Cart)

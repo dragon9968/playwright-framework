@@ -1,0 +1,7 @@
+▶ [STEP]: Đi tới trang: mobile.html
+▶ [STEP]: Xác minh thông báo thành công chứa: "Sony Xperia was added to your shopping cart."
+▶ [STEP]: Cập nhật số lượng sản phẩm thành: 1
+▶ [STEP]: Nhập mã giảm giá: "GURU50"
+▶ [STEP]: Bấm nút Apply Coupon
+▶ [STEP]: Xác minh giảm giá là "-$5.00" và tổng tiền là "$100.00"
+▶ [STEP]: Dọn sạch giỏ hàng (Empty Cart)
